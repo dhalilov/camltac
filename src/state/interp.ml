@@ -44,7 +44,7 @@ let replay_object : Libobject.locality * (Runtime.Environment.t * string option 
          ~cache:(fun (env, name, out) ->
            ignore (Module_loader.load_module ~env ~name (Logical_artifact.to_physical out));
            add_loaded_module ~name)
-         ~subst:None
+         ~subst:(Some (fun (_, x) -> x))
          ~discharge:Fun.id
          "Camltac:REPLAY-MODULE")
        with cache_function = (fun _ -> ())

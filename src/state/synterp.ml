@@ -58,7 +58,7 @@ let module_declaration : Libobject.locality * (string option * Logical_artifact.
     object_with_locality
       ~stage:Synterp
       ~cache:(fun (name, artifact) -> cache_module ~name (Logical_artifact.to_physical artifact))
-      ~subst:None
+      ~subst:(Some (fun (_, x) -> x))
       ~discharge:Fun.id
       "Camltac:MODULE-DECLARATION")
 
