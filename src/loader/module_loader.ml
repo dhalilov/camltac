@@ -34,7 +34,10 @@ let load_module ?(env = Runtime.Environment.empty) ~name artifact =
   let (), env = Runtime.Environment.with_env ~env
     (fun () ->
       match name with
-      | Some name when is_linked artifact -> run_module_initializers ~unit_name:(Compiler.Artifact.unit_name artifact)
-      | _                                 -> link_module ~name artifact)
+      | Some name when is_linked artifact ->
+         (* That means that we backtracked and reran over the module. *)
+         run_module_initializers ~unit_name:(Compiler.Artifact.unit_name artifact)
+      | _ ->
+         link_module ~name artifact)
   in
   env
