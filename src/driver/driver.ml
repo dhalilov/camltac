@@ -41,7 +41,7 @@ let current_params ?(directives = Directives.empty) snippet =
       let file         = State.Current_library.top_module_name ()
       let aliases      = CString.Map.bindings (State.Synterp.module_name_map state)
       let args         = compilation_args ~workspace ~file ~directives ~state snippet
-      let loaded_units = Loader.loaded_units ()
+      let linked_units = Loader.linked_units ()
   end : Pipeline.PARAMS)
 
 (** {1 Commands} *)

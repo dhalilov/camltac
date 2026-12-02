@@ -8,13 +8,17 @@ open Camltac_workspace
     units can only grow, and we keep track of them to avoid name clashes.
  *)
 
-let loaded_units = ref CString.Set.empty
+let linked_units = ref CString.Set.empty
+let initialized_units = ref CString.Set.empty
 
 let unit_name file =
   Filesystem.Path.module_name (Build_file.resolve file)
 
-let is_loaded file =
-  CString.Set.mem (unit_name file) !loaded_units
+let is_linked file =
+  CString.Set.mem (unit_name file) !linked_units
+
+let is_initialized file =
+  CString.Set.mem (unit_name file) !initialized_units
 
 (** {1 Loading shared libraries} *)
 
@@ -33,9 +37,10 @@ let load_file ?(dependencies = []) public unit =
     (* Make sure that dependencies are available before loading. *)
     load_packages dependencies;
     Debug.print (fun () -> Pp.(str "Loading file " ++ str file ++ str "."));
-    (* The file is added to the loaded units, even if its initializers failed. *)
-    loaded_units := CString.Set.add (unit_name unit) !loaded_units;
+    (* The file is added to the linked units, even if its initializers failed. *)
+    linked_units := CString.Set.add (unit_name unit) !linked_units;
     load file;
+    initialized_units := CString.Set.add (unit_name unit) !initialized_units;
     Debug.print (fun () -> Pp.(str "File " ++ str file ++ str " successfully loaded."));
   with
   | Dynlink.Error (Dynlink.Library's_module_initializers_failed exn) ->
@@ -48,4 +53,5 @@ let load_file ?(dependencies = []) public unit =
      let message = Dynlink.error_message e in
      CErrors.user_err (Pp.str message)
 
-let loaded_units () = !loaded_units
+let linked_units () = !linked_units
+let initialized_units () = !initialized_units

@@ -4,6 +4,7 @@
     and delegates the complex module loading logic to {!Module_loader}. *)
 
 open Camltac_loader
+open Camltac_toolchain
 
 (** {1 Interp state} *)
 
@@ -42,7 +43,12 @@ let replay_object : Libobject.locality * (Runtime.Environment.t * string option 
     { (object_with_locality
          ~stage:Summary.Stage.Interp
          ~cache:(fun (env, name, out) ->
-           ignore (Module_loader.load_module ~env ~name (Logical_artifact.to_physical out));
+           let artifact = Logical_artifact.to_physical out in
+           (match name with
+            | Some name when Loader.is_initialized (Compiler.Artifact.file artifact) ->
+               (* Do not replay modules that are already initialized. *)
+               ()
+           | _ -> ignore (Module_loader.load_module ~env ~name artifact));
            add_loaded_module ~name)
          ~subst:(Some (fun (_, x) -> x))
          ~discharge:Fun.id

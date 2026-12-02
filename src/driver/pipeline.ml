@@ -22,8 +22,8 @@ module type PARAMS = sig
   val aliases : (string * string) list
   (** Module aliases. *)
 
-  val loaded_units : CString.Set.t
-  (** Set of loaded units. *)
+  val linked_units : CString.Set.t
+  (** Set of linked units. *)
 end
 
 [%%if rocq >= (9, 2)]
@@ -56,7 +56,7 @@ module Make (P: PARAMS) = struct
     source_file
 
   let create_build_file : (Source_file.t, Build_file.t) t = fun source_file ->
-    Build_file.copy_source ~workspace ~loaded_units source_file
+    Build_file.copy_source ~workspace ~linked_units source_file
 
   let generate_file ~dir ~name : (string, Build_file.t) t = fun contents ->
     Build_file.generate ~workspace ~dir ~name contents

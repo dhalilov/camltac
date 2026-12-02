@@ -20,8 +20,8 @@ val path : t -> Path.t
 
 (** {2 Creating build files} *)
 
-val copy_source : workspace:Workspace.t -> loaded_units:CString.Set.t -> Source_file.t -> t
-(** [copy_source ~workspace ~loaded_units source] copies the [source]
+val copy_source : workspace:Workspace.t -> linked_units:CString.Set.t -> Source_file.t -> t
+(** [copy_source ~workspace ~linked_units source] copies the [source]
     file to the build directory in [workspace] to prepare it for
     compilation.
 
@@ -32,7 +32,7 @@ val copy_source : workspace:Workspace.t -> loaded_units:CString.Set.t -> Source_
 
     Since {!Loader.load_file} cannot load units with the same name
     twice, the build file name includes a random part that guarantee it
-    is distinct from any of the [loaded_units].
+    is distinct from any of the [linked_units].
 
     Earlier copies of the same source, along with their compilation
     products, are deleted. *)

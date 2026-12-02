@@ -56,12 +56,12 @@ let remove_old_builds ~dir ~keep =
   |> List.filter (is_stale ~keep)
   |> List.iter (fun file -> Sys.remove (dir / file))
 
-let copy_source ~workspace ~loaded_units (source: Source_file.t) =
+let copy_source ~workspace ~linked_units (source: Source_file.t) =
   let dir = build_dir source in
   let absolute_dir = Workspace.resolve dir workspace in
   Filesystem.mkdir ~p:true absolute_dir;
-  remove_old_builds ~dir:absolute_dir ~keep:loaded_units;
-  let filename = build_filename ~avoid:loaded_units source in
+  remove_old_builds ~dir:absolute_dir ~keep:linked_units;
+  let filename = build_filename ~avoid:linked_units source in
   Filesystem.write
     ~file:(absolute_dir / filename)
     (Filesystem.read (Source_file.resolve ~workspace source));

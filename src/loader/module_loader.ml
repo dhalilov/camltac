@@ -25,7 +25,7 @@ let link_module ~name artifact =
  *)
 
 let is_linked artifact =
-  Loader.is_loaded (Compiler.Artifact.file artifact)
+  Loader.is_linked (Compiler.Artifact.file artifact)
 
 let run_module_initializers ~name =
   Runtime.Output.get_module name ()

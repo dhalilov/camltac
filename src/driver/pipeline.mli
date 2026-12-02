@@ -26,8 +26,8 @@ module type PARAMS = sig
   val aliases : (string * string) list
   (** Module aliases. *)
 
-  val loaded_units : CString.Set.t
-  (** Set of loaded units. *)
+  val linked_units : CString.Set.t
+  (** Set of linked units. *)
 end
 
 (** Parametrized pipelines. *)
